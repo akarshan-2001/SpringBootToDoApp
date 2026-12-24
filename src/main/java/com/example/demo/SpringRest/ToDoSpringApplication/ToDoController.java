@@ -53,6 +53,18 @@ public class ToDoController {
         return ResponseEntity.ok(toDoService.deleteById(id));
     }
 
+    // api/v1/my-todo/update-by-id/{id}
+    @PutMapping("update-by-id/{id}")
+    public ResponseEntity<ToDoVO> updateToDoById(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody ToDoVO toDoVO){
+        try{
+            return ResponseEntity.ok(toDoService.updateToDo(id, toDoVO));
+        }catch (RuntimeException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
     @GetMapping("get-by-status/{status}")
     public ResponseEntity<List<ToDoVO>> getToDoById(@PathVariable("status") boolean status){
         try{
