@@ -1,0 +1,54 @@
+package com.example.demo.SpringRest.ToDoSpringApplication;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+//@ComponentScan
+@RequestMapping("api/v1/my-todo")
+public class ToDoController {
+
+    @Autowired
+    private ToDoService toDoService;
+
+    @PostMapping("test")
+    public String testTodo(ToDoVO toDoVO){
+        return "Im alive";
+    }
+
+    // api/v1/my-todo/create
+    @PostMapping("create")
+    public ResponseEntity<ToDoVO> createToDo(@RequestBody ToDoVO toDoVO){
+        return new ResponseEntity<>(toDoService.createToDo(toDoVO),  HttpStatus.CREATED);
+
+
+    }
+
+    @GetMapping("get-by-id/{id}")
+    public ResponseEntity<ToDoVO> getToDoById(@PathVariable("id") Long id){
+        try{
+            return ResponseEntity.ok(toDoService.getToDoById(id));
+        }catch (RuntimeException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("get-all")
+    public ResponseEntity<List<ToDoVO>> getAllToDo(){
+        try{
+            return ResponseEntity.ok(toDoService.getAllToDo());
+        }catch (RuntimeException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @DeleteMapping("delete-by-id/{id}")
+    public ResponseEntity<String> deleteToDoById(@PathVariable("id") Long id){
+        return ResponseEntity.ok(toDoService.deleteById(id));
+    }
+}
