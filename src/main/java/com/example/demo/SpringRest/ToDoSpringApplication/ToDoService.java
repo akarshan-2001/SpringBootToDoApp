@@ -30,8 +30,8 @@ public class ToDoService {
         toDoRepositry.deleteById(id);
         return "Deleted";
     }
-    public List<ToDoVO> findByIsCompelete(boolean isComplete) {
-        return toDoRepositry.findByIsCompelete(isComplete);
+    public List<ToDoVO> findByIsComplete(boolean isComplete) {
+        return toDoRepositry.findByIsComplete(isComplete);
     }
 
     public List<ToDoVO> getToDosByEmail(String email) {

@@ -2,9 +2,7 @@
 
 REST API for creating, reading, and deleting todo items. Built with Spring Boot, Spring Data JPA, and PostgreSQL.
 
-Repository: [https://github.com/akarshan-2001/SpringBootToDoApp](https://github.com/akarshan-2001/SpringBootToDoApp)
-
-The Maven project lives in the `SpringBootToDoApp/` directory. Clone this repo, then run commands from that folder.
+This project also contains learning code for Spring REST annotations and dependency injection. Those classes are part of the same application and start with it.
 
 ## Features
 
@@ -15,8 +13,6 @@ The Maven project lives in the `SpringBootToDoApp/` directory. Clone this repo, 
 - Persist todos in PostgreSQL through JPA/Hibernate
 
 There is no update endpoint, authentication, or frontend.
-
-The same application also includes learning code for Spring REST annotations and dependency injection.
 
 ## Tech stack
 
@@ -36,7 +32,7 @@ The same application also includes learning code for Spring REST annotations and
 - PostgreSQL running on `localhost:5432`
 - A database named `mydatabase`
 
-The committed datasource settings in `SpringBootToDoApp/src/main/resources/application.properties` are:
+The committed datasource settings are:
 
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/mydatabase
@@ -75,9 +71,9 @@ These credentials are for local development only.
 
 ## Run the app
 
+From this directory:
+
 ```bash
-git clone https://github.com/akarshan-2001/SpringBootToDoApp.git
-cd SpringBootToDoApp/SpringBootToDoApp
 ./mvnw spring-boot:run
 ```
 
@@ -212,22 +208,19 @@ These routes are demo mappings from `RestSpringAnnotationsGuide`. They return st
 ## Project structure
 
 ```text
-SpringBootToDoApp/
-  pom.xml
-  mvnw
-  src/main/java/com/example/demo/
-    DemoApplication.java
-    SpringRest/
-      RestSpringAnnotationsGuide.java
-      ToDoSpringApplication/
-        ToDoController.java
-        ToDoService.java
-        ToDoRepositry.java
-        ToDoVO.java
-      dependencyInjectionWithSpring/
-      dependencyInjectionWithoutSpring/
-  src/main/resources/application.properties
-  src/test/java/com/example/demo/DemoApplicationTests.java
+src/main/java/com/example/demo/
+  DemoApplication.java
+  SpringRest/
+    RestSpringAnnotationsGuide.java
+    ToDoSpringApplication/
+      ToDoController.java
+      ToDoService.java
+      ToDoRepositry.java
+      ToDoVO.java
+    dependencyInjectionWithSpring/
+    dependencyInjectionWithoutSpring/
+src/main/resources/application.properties
+src/test/java/com/example/demo/DemoApplicationTests.java
 ```
 
 `ToDoController` handles HTTP. `ToDoService` holds the create/read/delete flow. `ToDoRepositry` is a `JpaRepository<ToDoVO, Long>`. `ToDoVO` is the JPA entity.
@@ -248,4 +241,3 @@ H2 dependencies are commented out in `pom.xml`. If `application.properties` poin
 - Field name `tittle` is misspelled in the model and API
 - Responses expose both `isComplete` and `complete`
 - Database credentials are stored in `application.properties`
-- The GitHub repo currently nests the Maven project one directory down instead of placing `pom.xml` at the repository root

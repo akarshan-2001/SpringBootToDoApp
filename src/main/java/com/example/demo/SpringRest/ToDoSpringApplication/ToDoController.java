@@ -55,7 +55,7 @@ public class ToDoController {
     @GetMapping("get-by-status/{status}")
     public ResponseEntity<List<ToDoVO>> getToDoById(@PathVariable("status") boolean status){
         try{
-            return ResponseEntity.ok(toDoService.findByIsCompelete(status));
+            return ResponseEntity.ok(toDoService.findByIsComplete(status));
         }catch (RuntimeException e){
             return ResponseEntity.notFound().build();
         }
