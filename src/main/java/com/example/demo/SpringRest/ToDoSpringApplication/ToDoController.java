@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,7 +24,7 @@ public class ToDoController {
 
     // api/v1/my-todo/create
     @PostMapping("create")
-    public ResponseEntity<ToDoVO> createToDo(@RequestBody ToDoVO toDoVO){
+    public ResponseEntity<ToDoVO> createToDo(@Valid @RequestBody ToDoVO toDoVO){
         return new ResponseEntity<>(toDoService.createToDo(toDoVO),  HttpStatus.CREATED);
 
 
