@@ -51,4 +51,22 @@ public class ToDoController {
     public ResponseEntity<String> deleteToDoById(@PathVariable("id") Long id){
         return ResponseEntity.ok(toDoService.deleteById(id));
     }
+
+    @GetMapping("get-by-status/{status}")
+    public ResponseEntity<List<ToDoVO>> getToDoById(@PathVariable("status") boolean status){
+        try{
+            return ResponseEntity.ok(toDoService.findByIsCompelete(status));
+        }catch (RuntimeException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    @GetMapping("get-by-mail/{email}")
+    public ResponseEntity<List<ToDoVO>> getToDoById(@PathVariable("email") String email){
+        try{
+            return ResponseEntity.ok(toDoService.getToDosByEmail(email));
+        }catch (RuntimeException e){
+            return ResponseEntity.notFound().build();
+        }
+    }
 }

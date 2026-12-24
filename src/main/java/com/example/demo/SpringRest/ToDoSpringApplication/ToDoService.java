@@ -25,9 +25,20 @@ public class ToDoService {
     public List<ToDoVO> getAllToDo(){
         return toDoRepositry.findAll();
     }
+
     public String deleteById(long id){
         toDoRepositry.deleteById(id);
         return "Deleted";
     }
+    public List<ToDoVO> findByIsCompelete(boolean isComplete) {
+        return toDoRepositry.findByIsCompelete(isComplete);
+    }
+
+    public List<ToDoVO> getToDosByEmail(String email) {
+        // Spring runs the @Query above with this email value
+        return toDoRepositry.findTodosByEmail(email);
+    }
+
+
 
 }
